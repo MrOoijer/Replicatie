@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_youth_demographics",
+  "source_file": "input/Youth/youth.sas",
+  "source_blob_sha": "bb2d940115781b661377cdeeb935aaf5417f65d2",
+  "source_commit": "aa25d54f69d1d43a9ac150be44d262ab17e339d2",
+  "notes": "youth.sas is the NHANES III Household Youth Data File import script (FILENAME + LENGTH/FORMAT/INPUT/LABEL, no PROC/RUN in the original, LRECL=2103, hardcoded D:\\Questionnaire\\DAT\\YOUTH.DAT). Kept LENGTH/INPUT/LABEL for the demographic block (SEQN..DMPPIR, cols 1-41) plus HFA8R/HFA12 (cols 1177-1180) byte-for-byte - those two are exactly the fields run_all.R's own comment names ('education table(youth_df$HFA8R)' / 'maritial status table(adult_df$HFA12)') and that convert/004_select_data.R pulls into its `needed` frame. Replaced the FILENAME/INFILE-from-disk with a 5-row inline DATALINES extract padded to the same 1180-column layout so the bundle is self-contained; added PROC FREQ on HFA8R/HFA12 mirroring the repo's own downstream use."
+}
