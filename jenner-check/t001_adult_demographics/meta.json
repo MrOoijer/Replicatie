@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_adult_demographics",
+  "source_file": "input/Adult/adult.sas",
+  "source_blob_sha": "71aa8378ade1e3289afdf5efb9de8203cc9aaac6",
+  "source_commit": "aa25d54f69d1d43a9ac150be44d262ab17e339d2",
+  "notes": "adult.sas is the NHANES III Household Adult Data File import script (FILENAME + LENGTH/FORMAT/INPUT/LABEL, no PROC/RUN in the original, LRECL=3348, hardcoded D:\\Questionnaire\\DAT\\ADULT.DAT). Kept the LENGTH/FORMAT/INPUT/LABEL statements for the first 18 variables (SEQN..DMPPIR - the demographic fields the repo's own convert/004_select_data.R selects downstream) byte-for-byte, replaced the FILENAME/INFILE-from-disk with a 5-row inline DATALINES extract of the same column layout so the bundle is self-contained, and added PROC FREQ/MEANS on the fields 004_select_data.R actually uses (HSSEX, DMARETHN, HSAGEIR, DMPPIR)."
+}
